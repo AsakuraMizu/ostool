@@ -53,7 +53,9 @@ impl Jkconfig {
         schema_path: PathBuf,
         port: u16,
     ) -> Result<Self> {
-        let config_file = config_path.clone().unwrap_or_else(|| PathBuf::from(DEFAULT_CONFIG_PATH));
+        let config_file = config_path
+            .clone()
+            .unwrap_or_else(|| PathBuf::from(DEFAULT_CONFIG_PATH));
         let schema = load_schema(&schema_path)?;
         let config = load_config(&config_file)?;
 

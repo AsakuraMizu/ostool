@@ -163,30 +163,27 @@ fn needs_frontend_rebuild(web_dir: &Path, dist_dir: &Path) -> bool {
 
     // 检查 src 目录下的任何文件
     let src_dir = web_dir.join("src");
-    if src_dir.exists() {
-        if let Ok(src_entries) = std::fs::read_dir(&src_dir) {
-            for entry in src_entries.flatten() {
-                if let Ok(metadata) = entry.metadata() {
-                    if let Ok(file_time) = metadata.modified() {
-                        if file_time > dist_time {
-                            return true;
-                        }
-                    }
-                }
+    if src_dir.exists()
+        && let Ok(src_entries) = std::fs::read_dir(&src_dir)
+    {
+        for entry in src_entries.flatten() {
+            if let Ok(metadata) = entry.metadata()
+                && let Ok(file_time) = metadata.modified()
+                && file_time > dist_time
+            {
+                return true;
             }
         }
     }
 
     // 检查关键配置文件
     for file in &source_files {
-        if file.exists() {
-            if let Ok(metadata) = file.metadata() {
-                if let Ok(file_time) = metadata.modified() {
-                    if file_time > dist_time {
-                        return true;
-                    }
-                }
-            }
+        if file.exists()
+            && let Ok(metadata) = file.metadata()
+            && let Ok(file_time) = metadata.modified()
+            && file_time > dist_time
+        {
+            return true;
         }
     }
 

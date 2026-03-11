@@ -2,13 +2,15 @@
 //!
 //! 定义和配置所有 HTTP 路由
 
-use axum::{Router, routing::{get, post}};
+use axum::{
+    Router,
+    routing::{get, post},
+};
 use tower_http::cors::{Any, CorsLayer};
 
 use super::handlers::{
-    get_config_handler, get_schema_handler, health_check, root_handler,
+    AppState, get_config_handler, get_schema_handler, health_check, root_handler,
     save_config_handler, spa_fallback, static_handler, update_config_handler,
-    AppState,
 };
 
 /// 创建应用路由
@@ -23,7 +25,10 @@ pub fn create_routes(state: AppState) -> Router {
         // 主页面路由
         .route("/", get(root_handler))
         // API 路由
-        .route("/api/config", get(get_config_handler).post(update_config_handler))
+        .route(
+            "/api/config",
+            get(get_config_handler).post(update_config_handler),
+        )
         .route("/api/config/save", post(save_config_handler))
         .route("/api/schema", get(get_schema_handler))
         .route("/api/health", get(health_check))

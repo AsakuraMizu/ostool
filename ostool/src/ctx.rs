@@ -241,9 +241,9 @@ impl AppContext {
     ///
     /// Returns an error if no ELF file is set or `rust-objcopy` fails.
     pub fn objcopy_output_bin(&mut self) -> anyhow::Result<PathBuf> {
-        if self.paths.artifacts.bin.is_some() {
+        if let Some(bin_path) = &self.paths.artifacts.bin {
             debug!("BIN file already exists: {:?}", self.paths.artifacts.bin);
-            return Ok(self.paths.artifacts.bin.as_ref().unwrap().clone());
+            return Ok(bin_path.clone());
         }
 
         let elf_path = self
