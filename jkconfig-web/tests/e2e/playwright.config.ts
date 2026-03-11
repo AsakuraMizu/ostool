@@ -24,7 +24,7 @@ export default defineConfig({
     },
   ],
   webServer: {
-    command: 'cargo run -p jkconfig-web -- --port 3000 --schema tests/test-schema.json',
+    command: 'cd .. && cargo run -p jkconfig-web -- --port 3000 --schema tests/test-schema.json',
     url: 'http://localhost:3000/api/health',
     reuseExistingServer: !process.env.CI,
     timeout: 120000,

@@ -53,10 +53,7 @@ pub fn load_config(path: &Path) -> Result<Option<Value>> {
         return Ok(None);
     }
 
-    let ext = path
-        .extension()
-        .and_then(|s| s.to_str())
-        .unwrap_or("");
+    let ext = path.extension().and_then(|s| s.to_str()).unwrap_or("");
 
     let value = match ext {
         "json" => serde_json::from_str(&content)?,
@@ -72,15 +69,31 @@ pub fn load_config(path: &Path) -> Result<Option<Value>> {
     Ok(Some(value))
 }
 
+/// 递归删除 JSON Value 中所有 null 字段（TOML 不支持 null）
+fn strip_nulls(value: Value) -> Value {
+    match value {
+        Value::Object(map) => {
+            let cleaned = map
+                .into_iter()
+                .filter(|(_, v)| !v.is_null())
+                .map(|(k, v)| (k, strip_nulls(v)))
+                .collect();
+            Value::Object(cleaned)
+        }
+        Value::Array(arr) => Value::Array(arr.into_iter().map(strip_nulls).collect()),
+        other => other,
+    }
+}
+
 /// 保存配置文件
 pub fn save_config(path: &Path, value: &Value) -> Result<()> {
-    let ext = path
-        .extension()
-        .and_then(|s| s.to_str())
-        .unwrap_or("");
+    let ext = path.extension().and_then(|s| s.to_str()).unwrap_or("");
 
     let content = match ext {
-        "toml" | "tml" => toml::to_string_pretty(value)?,
+        "toml" | "tml" => {
+            let cleaned = strip_nulls(value.clone());
+            toml::to_string_pretty(&cleaned)?
+        }
         "json" => serde_json::to_string_pretty(value)?,
         _ => {
             return Err(Error::UnsupportedFileType(ext.to_string()));

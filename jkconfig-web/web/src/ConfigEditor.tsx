@@ -166,8 +166,10 @@ export const ConfigEditor: React.FC = () => {
               schema={schema}
               formData={config}
               onChange={handleChange}
+              onSubmit={() => handleSave()}
               validator={validator}
               liveValidate
+              uiSchema={{ 'ui:submitButtonOptions': { norender: true } }}
             />
           </Box>
         </Paper>

@@ -47,15 +47,21 @@ pub async fn update_config_handler(
 ) -> impl IntoResponse {
     if let Some(config) = payload.get("config") {
         state.jkconfig.update_config(config.clone()).await;
-        Json(json!({
-            "success": true,
-            "message": "Configuration updated successfully"
-        }))
+        (
+            StatusCode::OK,
+            Json(json!({
+                "success": true,
+                "message": "Configuration updated successfully"
+            })),
+        )
     } else {
-        Json(json!({
-            "success": false,
-            "error": "Missing 'config' field in request"
-        }))
+        (
+            StatusCode::BAD_REQUEST,
+            Json(json!({
+                "success": false,
+                "error": "Missing 'config' field in request"
+            })),
+        )
     }
 }
 
