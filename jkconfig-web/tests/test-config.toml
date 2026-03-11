@@ -1,0 +1,27 @@
+# 测试配置文件
+
+[app]
+name = "jkconfig-web"
+version = "0.1.0"
+debug = true
+
+[server]
+host = "127.0.0.1"
+port = 3000
+workers = 4
+
+[database]
+type = "postgresql"
+host = "localhost"
+port = 5432
+name = "testdb"
+pool_size = 10
+
+[features]
+enable_cache = true
+enable_metrics = true
+enable_tracing = false
+
+[logging]
+level = "debug"
+format = "json"
